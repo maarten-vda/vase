@@ -447,7 +447,11 @@ class VaseRunner(object):
                     snpeff_mode=self.args.snpeff,
                     check_symbol=True,
                     canonical_csq=self.args.canonical)
-                self._set_to_false_if_true(remove_alleles, splice_alleles)
+                if self.args.splice_ai_min_delta is not None:
+                    remove_alleles = [not x or y for x, y in
+                                      zip(splice_alleles, remove_alleles)]
+                if self.args.splice_ai_max_delta is not None:
+                    self._set_to_false_if_true(remove_alleles, splice_alleles)
                 self._set_to_false_if_true(remove_csq, splice_csq)
             elif self.splice_ai_filter:
                 splice_alleles, splice_csq = (
