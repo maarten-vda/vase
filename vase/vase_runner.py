@@ -1030,6 +1030,9 @@ class VaseRunner(object):
         if 'SpliceAI' in self.input.header.info:
             if self.input.header.info['SpliceAI'].number == '.':
                 self.prev_splice_ai = True
+        vep_csq_fields = self.input.header.info["CSQ"].description.split('Format: ')[-1].split('|')
+        if "SpliceAI_pred_DS_DG" in vep_csq_fields:
+            self.prev_splice_ai = True
 
     def _parse_prev_vcf_filter_annotations(self):
         frq_annots = []
