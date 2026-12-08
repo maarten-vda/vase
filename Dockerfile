@@ -9,10 +9,11 @@ RUN pip install --no-cache-dir \
         numpy==2.0.2 \
         pysam==0.22.1 \
         natsort==8.4.0 \
-        xlsxwriter
+        xlsxwriter \
+        requests
 
 # Optional extras for vase_reporter / bgzip output. Uncomment if needed:
-# RUN pip install --no-cache-dir biopython requests mygene
+# RUN pip install --no-cache-dir biopython mygene
 
 # Install VASE from the checked-out source
 COPY . /tmp/vase
