@@ -1137,13 +1137,15 @@ or:
 
 ## AUTHOR
 
-Written by David A. Parry at the University of Edinburgh. 
+Originally written by David A. Parry at the University of Edinburgh. 
+Further development by Maarten C. van den Ancker at the University of Edinburgh, 2023-present.
 
 ## COPYRIGHT AND LICENSE
 
 MIT License
 
 Copyright (c) 2017-2020 David A. Parry
+Copyright (c) 2023-2026 Maarten C. van den Ancker
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
