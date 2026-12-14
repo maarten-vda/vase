@@ -48,6 +48,26 @@ def test_reporter_json():
     assert_equal(results, expected)
 
 
+def test_reporter_ignores_families_without_vcf_samples():
+    ped_with_missing_family = get_tmp_out(suffix='.ped')
+    with open(ped, 'rt') as ped_file, open(ped_with_missing_family, 'wt') as out:
+        out.write(ped_file.read())
+        out.write("MissingFamily MissingSample 0 0 2 2\n")
+
+    output = get_tmp_out(suffix='.xlsx')
+    vr = VaseReporter(
+        vcf=rep_input,
+        out=output,
+        ped=ped_with_missing_family,
+        force=True,
+        quiet=True)
+    assert 'MissingFamily' not in vr.families
+
+    vr.write_report()
+    workbook = load_workbook(output)
+    assert 'MissingFamily' not in workbook.sheetnames
+
+
 def test_reporter_xlsx():
     output = get_tmp_out(suffix='.xlsx')
     vr = VaseReporter(

@@ -123,6 +123,15 @@ class VaseReporter(object):
                 self.logger.warning("Duplicate family '{}' specified".format(f))
             else:
                 self._fam_order.append(f)
+        reportable_families = []
+        for f in self._fam_order:
+            samples = self._get_sample_order(f)
+            if not samples:
+                self.logger.warning("No samples in VCF for family {}".format(f))
+                continue
+            self.sample_orders[f] = samples
+            reportable_families.append(f)
+        self._fam_order = reportable_families
         self.families = set(self._fam_order)
         if self.rest_lookups:
             self.ensembl_rest = EnsemblRestQueries(use_grch37_server=grch37,
